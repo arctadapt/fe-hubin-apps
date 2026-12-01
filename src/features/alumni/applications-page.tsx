@@ -1,0 +1,19 @@
+'use client';
+import {useState} from 'react';
+import {useQuery,useQueryClient} from '@tanstack/react-query';
+import {ClipboardList,Download} from 'lucide-react';
+import {alumniService} from '@/services/alumni-service';
+import {withdrawAction} from '@/config/alumni';
+import {ActionDialog} from '@/features/management/action-dialog';
+import {Empty,ErrorState,Loading} from '@/components/ui/state';
+import {Pager} from '@/components/ui/data-table';
+import {Dialog} from '@/components/ui/dialog';
+import {downloadAlumniDocument} from '@/utils/document-download';
+import {date,statusNames} from '@/utils/format';
+import type {Application} from '@/types/alumni';
+export function ApplicationsPage({userId}:{userId:string}){
+ const [page,setPage]=useState(1),[selected,setSelected]=useState<Application|null>(null),[withdraw,setWithdraw]=useState<string|null>(null),[message,setMessage]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);const client=useQueryClient();
+ const query=useQuery({queryKey:['alumni',userId,'applications',page],queryFn:({signal})=>alumniService.applications(page,signal)});
+ async function download(id:string,name:string){setBusy(true);setError('');try{await downloadAlumniDocument(id,name);}catch{setError('Dokumen gagal diunduh.');}finally{setBusy(false);}}
+ return <><header className="page-heading"><div><p className="eyebrow">Ruang karier / Lamaran</p><h1>Riwayat lamaran</h1><p className="muted">Pantau status seleksi dan dokumen yang telah dikirim.</p></div></header>{message&&<p role="status" className="management-success">{message}</p>}<section className="panel alumni-section">{query.isPending?<Loading/>:query.isError?<ErrorState message="Riwayat lamaran gagal dimuat." onRetry={()=>void query.refetch()}/>:query.data?.data?.length?query.data.data.map(a=><div className="recruitment-row" key={a.id}><span><strong><ClipboardList size={16}/> {a.job?.title||'Lowongan tidak tersedia'}</strong><small className="muted">{date(a.createdAt)} · {a.job?.position}</small></span><div className="row-actions"><span className="recruitment-status" data-status={a.status}>{statusNames[a.status]??a.status}</span><button className="text-button" onClick={()=>{setError('');setSelected(a);}}>Detail</button>{a.status==='pending'&&<button className="text-button destructive" onClick={()=>setWithdraw(a.id)}>Tarik</button>}</div></div>):<Empty message="Belum ada lamaran kerja."/>}{query.data?.meta&&<Pager meta={query.data.meta} page={page} onChange={setPage}/>}</section>{selected&&<Dialog title={selected.job?.title||'Detail lamaran'} onClose={()=>setSelected(null)} wide><div className="dialog-body alumni-stack"><p>Status: <span className="recruitment-status" data-status={selected.status}>{statusNames[selected.status]??selected.status}</span></p><p className="muted">Dikirim {date(selected.createdAt)}</p><h3>Jawaban lamaran</h3>{selected.answers?.length?selected.answers.map(a=><div className="recruitment-row" key={a.id}><span><strong>{a.title}</strong><p>{a.user_answers?.answer??a.UserAnswer?.answer??a.user_answer?.answer??'—'}</p></span></div>):<Empty message="Tidak ada jawaban tambahan."/>}<h3>Dokumen terlampir</h3>{selected.documents?.length?selected.documents.map(doc=><div className="recruitment-row" key={doc.id}><span>{doc.file_name}</span><button className="icon-button" disabled={busy} aria-label={`Unduh ${doc.file_name}`} onClick={()=>void download(doc.id,doc.file_name)}><Download size={16}/></button></div>):<Empty message="Tidak ada dokumen terlampir."/>}{error&&<p role="alert" className="management-alert">{error}</p>}</div></Dialog>}{withdraw&&<ActionDialog action={withdrawAction(withdraw)} onClose={()=>setWithdraw(null)} onSuccess={()=>{setWithdraw(null);setMessage('Lamaran ditarik.');setPage(1);void client.invalidateQueries({queryKey:['alumni',userId]});void client.invalidateQueries({queryKey:['dashboard']});}}/>}</>;
+}

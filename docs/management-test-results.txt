@@ -1,0 +1,134 @@
+
+> fe-hubin-apps@0.2.0 test
+> node --test tests/*.test.cjs
+
+TAP version 13
+# Subtest: documented endpoints for foundation
+ok 1 - documented endpoints for foundation
+  ---
+  duration_ms: 1.700596
+  type: 'test'
+  ...
+# Subtest: list paths and role access match OpenAPI
+ok 2 - list paths and role access match OpenAPI
+  ---
+  duration_ms: 0.426373
+  type: 'test'
+  ...
+# Subtest: same-origin API proxy uses backend v1
+ok 3 - same-origin API proxy uses backend v1
+  ---
+  duration_ms: 0.343448
+  type: 'test'
+  ...
+# Subtest: reset route matches email token path
+ok 4 - reset route matches email token path
+  ---
+  duration_ms: 0.123987
+  type: 'test'
+  ...
+# Subtest: users: operations match backend role contract
+ok 5 - users: operations match backend role contract
+  ---
+  duration_ms: 1.378329
+  type: 'test'
+  ...
+# Subtest: companies: operations match backend role contract
+ok 6 - companies: operations match backend role contract
+  ---
+  duration_ms: 0.414275
+  type: 'test'
+  ...
+# Subtest: alumni: operations match backend role contract
+ok 7 - alumni: operations match backend role contract
+  ---
+  duration_ms: 0.214063
+  type: 'test'
+  ...
+# Subtest: categories: operations match backend role contract
+ok 8 - categories: operations match backend role contract
+  ---
+  duration_ms: 0.085248
+  type: 'test'
+  ...
+# Subtest: events: operations match backend role contract
+ok 9 - events: operations match backend role contract
+  ---
+  duration_ms: 0.202987
+  type: 'test'
+  ...
+# Subtest: announcements: operations match backend role contract
+ok 10 - announcements: operations match backend role contract
+  ---
+  duration_ms: 0.131759
+  type: 'test'
+  ...
+# Subtest: Hubin cannot manage users or announcements; Alumni cannot mutate management data
+ok 11 - Hubin cannot manage users or announcements; Alumni cannot mutate management data
+  ---
+  duration_ms: 0.23893
+  type: 'test'
+  ...
+# Subtest: company edit uses company ID, not user ID
+ok 12 - company edit uses company ID, not user ID
+  ---
+  duration_ms: 0.103866
+  type: 'test'
+  ...
+# Subtest: self-deactivation action is hidden
+ok 13 - self-deactivation action is hidden
+  ---
+  duration_ms: 0.374566
+  type: 'test'
+  ...
+# Subtest: deleted accounts can be activated
+ok 14 - deleted accounts can be activated
+  ---
+  duration_ms: 0.410259
+  type: 'test'
+  ...
+# Subtest: alumni validates NISN and chronological dates
+ok 15 - alumni validates NISN and chronological dates
+  ---
+  duration_ms: 0.913258
+  type: 'test'
+  ...
+# Subtest: edit prefill normalizes dates and does not prefill files
+ok 16 - edit prefill normalizes dates and does not prefill files
+  ---
+  duration_ms: 0.163366
+  type: 'test'
+  ...
+# Subtest: file validation checks required, MIME and size
+ok 17 - file validation checks required, MIME and size
+  ---
+  duration_ms: 14.2966
+  type: 'test'
+  ...
+# Subtest: Excel import explicitly blocked by backend schema mismatch
+ok 18 - Excel import explicitly blocked by backend schema mismatch
+  ---
+  duration_ms: 0.112881
+  type: 'test'
+  ...
+# Subtest: event form does not invent unsupported date fields
+ok 19 - event form does not invent unsupported date fields
+  ---
+  duration_ms: 0.161864
+  type: 'test'
+  ...
+# Subtest: mutation request body is allowlisted and multipart uses correct file field
+ok 20 - mutation request body is allowlisted and multipart uses correct file field
+  ---
+  duration_ms: 19.909829
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 430.035326

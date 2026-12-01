@@ -1,0 +1,1 @@
+TypeScript/TSX transpilation syntax: 29/29 passed. Full typecheck/build not run.

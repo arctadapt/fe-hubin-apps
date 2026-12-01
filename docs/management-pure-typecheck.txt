@@ -1,0 +1,1 @@
+Type check of independent management modules exit code: 0

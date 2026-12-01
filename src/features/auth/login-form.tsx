@@ -1,0 +1,13 @@
+'use client';
+import Link from 'next/link';
+import {useRouter} from 'next/navigation';
+import {useEffect,useState} from 'react';
+import {useForm} from 'react-hook-form';
+import {zodResolver} from '@hookform/resolvers/zod';
+import {ArrowRight,Eye,EyeOff} from 'lucide-react';
+import {loginSchema,type LoginInput} from '@/validations/auth';
+import {useSession} from '@/hooks/use-session';
+import {Brand} from '@/components/ui/brand';
+export default function LoginForm(){const {login,user}=useSession();const router=useRouter();const [visible,setVisible]=useState(false),[error,setError]=useState('');const {register,handleSubmit,formState:{errors,isSubmitting}}=useForm<LoginInput>({resolver:zodResolver(loginSchema)});useEffect(()=>{if(user)router.replace('/dashboard');},[user,router]);
+ return <main className="auth-shell"><section className="auth-art panel"><Brand/><div><p className="eyebrow">Hubungan industri</p><h1>Karier berawal<br/>dari koneksi.</h1><p>Ruang bersama untuk alumni, sekolah, dan mitra perusahaan.</p></div><span className="muted">Hubin Apps / Ruang karier</span></section><section className="auth-form"><Link href="/" className="text-link">Kembali ke beranda</Link><div><h1>Masuk ke Hubin</h1><p className="muted">Gunakan akun yang telah terdaftar.</p></div><form onSubmit={handleSubmit(async v=>{setError('');try{await login(v.email,v.password);router.replace('/dashboard');}catch(e){setError(e instanceof Error?e.message:'Gagal masuk');}})}><label>Email<input type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email?"login-email-error":undefined} {...register('email')}/></label>{errors.email&&<small id="login-email-error" role="alert">{errors.email.message}</small>}<label>Kata sandi<div className="password-field"><input type={visible?'text':'password'} autoComplete="current-password" aria-invalid={!!errors.password} aria-describedby={errors.password?"login-password-error":undefined} {...register('password')}/><button type="button" className="icon-button" aria-label={visible?'Sembunyikan kata sandi':'Tampilkan kata sandi'} onClick={()=>setVisible(v=>!v)}>{visible?<EyeOff size={18}/>:<Eye size={18}/>}</button></div></label>{errors.password&&<small id="login-password-error" role="alert">{errors.password.message}</small>}<Link className="text-link" href="/forgot-password">Lupa kata sandi?</Link>{error&&<p className="form-error" role="alert">{error}</p>}<button className="primary" disabled={isSubmitting} type="submit">{isSubmitting?'Memproses…':'Masuk'}<ArrowRight size={16}/></button></form><p className="muted">Alumni baru? <Link href="/register">Daftar akun</Link></p></section></main>;
+}

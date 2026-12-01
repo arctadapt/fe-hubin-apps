@@ -1,0 +1,374 @@
+
+> fe-hubin-apps@0.6.0 test
+> node --test tests/*.test.cjs
+
+TAP version 13
+# Subtest: profile actions match backend routes
+ok 1 - profile actions match backend routes
+  ---
+  duration_ms: 1.971834
+  type: 'test'
+  ...
+# Subtest: career portal read and write endpoints match role contract
+ok 2 - career portal read and write endpoints match role contract
+  ---
+  duration_ms: 0.554977
+  type: 'test'
+  ...
+# Subtest: application requires at least one own document and rejects unknown IDs
+ok 3 - application requires at least one own document and rejects unknown IDs
+  ---
+  duration_ms: 1.130906
+  type: 'test'
+  ...
+# Subtest: application payload groups answers and one document of each type
+ok 4 - application payload groups answers and one document of each type
+  ---
+  duration_ms: 0.595208
+  type: 'test'
+  ...
+# Subtest: ongoing experience accepts blank end date and encodes boolean
+ok 5 - ongoing experience accepts blank end date and encodes boolean
+  ---
+  duration_ms: 1.430498
+  type: 'test'
+  ...
+# Subtest: education requires level on create but protects unsupported level edits
+ok 6 - education requires level on create but protects unsupported level edits
+  ---
+  duration_ms: 0.175355
+  type: 'test'
+  ...
+# Subtest: document validates file type and size
+ok 7 - document validates file type and size
+  ---
+  duration_ms: 21.864328
+  type: 'test'
+  ...
+# Subtest: career service query filters and pagination, wishlist IDs across pages
+ok 8 - career service query filters and pagination, wishlist IDs across pages
+  ---
+  duration_ms: 25.917232
+  type: 'test'
+  ...
+# Subtest: mutations serialize backend payloads without invented fields
+ok 9 - mutations serialize backend payloads without invented fields
+  ---
+  duration_ms: 2.169682
+  type: 'test'
+  ...
+# Subtest: documented endpoints for foundation
+ok 10 - documented endpoints for foundation
+  ---
+  duration_ms: 2.760464
+  type: 'test'
+  ...
+# Subtest: list paths and role access match OpenAPI
+ok 11 - list paths and role access match OpenAPI
+  ---
+  duration_ms: 0.631273
+  type: 'test'
+  ...
+# Subtest: same-origin API proxy uses backend v1
+ok 12 - same-origin API proxy uses backend v1
+  ---
+  duration_ms: 0.528828
+  type: 'test'
+  ...
+# Subtest: reset route matches email token path
+ok 13 - reset route matches email token path
+  ---
+  duration_ms: 0.288235
+  type: 'test'
+  ...
+# Subtest: maps all CV profile fields without NISN, user identifiers or private document paths
+ok 14 - maps all CV profile fields without NISN, user identifiers or private document paths
+  ---
+  duration_ms: 2.367852
+  type: 'test'
+  ...
+# Subtest: date formatting respects actual active state and excludes invalid dates
+ok 15 - date formatting respects actual active state and excludes invalid dates
+  ---
+  duration_ms: 0.448015
+  type: 'test'
+  ...
+# Subtest: handles partial profile and falls back to account name without invented entries
+ok 16 - handles partial profile and falls back to account name without invented entries
+  ---
+  duration_ms: 0.264859
+  type: 'test'
+  ...
+# Subtest: hides empty and excluded sections while preserving requested order
+ok 17 - hides empty and excluded sections while preserving requested order
+  ---
+  duration_ms: 0.353182
+  type: 'test'
+  ...
+# Subtest: reorder is immutable and respects boundary indices
+ok 18 - reorder is immutable and respects boundary indices
+  ---
+  duration_ms: 0.399152
+  type: 'test'
+  ...
+# Subtest: draft edits cannot mutate cached profile or another draft
+ok 19 - draft edits cannot mutate cached profile or another draft
+  ---
+  duration_ms: 0.261234
+  type: 'test'
+  ...
+# Subtest: single reference layout uses the requested sections and filename sanitized for local export
+ok 20 - single reference layout uses the requested sections and filename sanitized for local export
+  ---
+  duration_ms: 0.86868
+  type: 'test'
+  ...
+# Subtest: CV route is restricted to alumni and consumes existing read-only profile API
+ok 21 - CV route is restricted to alumni and consumes existing read-only profile API
+  ---
+  duration_ms: 3.990188
+  type: 'test'
+  ...
+# Subtest: print styling removes workspace chrome and permits multi-page content
+ok 22 - print styling removes workspace chrome and permits multi-page content
+  ---
+  duration_ms: 0.640496
+  type: 'test'
+  ...
+# Subtest: projects and additional skill categories appear only when populated
+ok 23 - projects and additional skill categories appear only when populated
+  ---
+  duration_ms: 0.544932
+  type: 'test'
+  ...
+# Subtest: description lines become clean bullet items without doubled markers
+ok 24 - description lines become clean bullet items without doubled markers
+  ---
+  duration_ms: 0.335466
+  type: 'test'
+  ...
+# Subtest: experience stylesheet is loaded after the module styles
+ok 25 - experience stylesheet is loaded after the module styles
+  ---
+  duration_ms: 1.112368
+  type: 'test'
+  ...
+# Subtest: mobile navigation uses native modal and supports Escape and desktop resize
+ok 26 - mobile navigation uses native modal and supports Escape and desktop resize
+  ---
+  duration_ms: 0.464921
+  type: 'test'
+  ...
+# Subtest: skeletons are status announcements and not fake data
+ok 27 - skeletons are status announcements and not fake data
+  ---
+  duration_ms: 0.410349
+  type: 'test'
+  ...
+# Subtest: keyboard table navigation and pagination have accessible names
+ok 28 - keyboard table navigation and pagination have accessible names
+  ---
+  duration_ms: 0.276327
+  type: 'test'
+  ...
+# Subtest: motion is opt-out and workspace decorations are removed from print
+ok 29 - motion is opt-out and workspace decorations are removed from print
+  ---
+  duration_ms: 0.342146
+  type: 'test'
+  ...
+# Subtest: login inputs associate validation feedback
+ok 30 - login inputs associate validation feedback
+  ---
+  duration_ms: 1.692192
+  type: 'test'
+  ...
+# Subtest: users: operations match backend role contract
+ok 31 - users: operations match backend role contract
+  ---
+  duration_ms: 1.694666
+  type: 'test'
+  ...
+# Subtest: companies: operations match backend role contract
+ok 32 - companies: operations match backend role contract
+  ---
+  duration_ms: 0.434686
+  type: 'test'
+  ...
+# Subtest: alumni: operations match backend role contract
+ok 33 - alumni: operations match backend role contract
+  ---
+  duration_ms: 0.241334
+  type: 'test'
+  ...
+# Subtest: categories: operations match backend role contract
+ok 34 - categories: operations match backend role contract
+  ---
+  duration_ms: 0.087943
+  type: 'test'
+  ...
+# Subtest: events: operations match backend role contract
+ok 35 - events: operations match backend role contract
+  ---
+  duration_ms: 0.137928
+  type: 'test'
+  ...
+# Subtest: announcements: operations match backend role contract
+ok 36 - announcements: operations match backend role contract
+  ---
+  duration_ms: 0.129505
+  type: 'test'
+  ...
+# Subtest: Hubin cannot manage users or announcements; Alumni cannot mutate management data
+ok 37 - Hubin cannot manage users or announcements; Alumni cannot mutate management data
+  ---
+  duration_ms: 0.229766
+  type: 'test'
+  ...
+# Subtest: company edit uses company ID, not user ID
+ok 38 - company edit uses company ID, not user ID
+  ---
+  duration_ms: 0.101824
+  type: 'test'
+  ...
+# Subtest: self-deactivation action is hidden
+ok 39 - self-deactivation action is hidden
+  ---
+  duration_ms: 0.226772
+  type: 'test'
+  ...
+# Subtest: deleted accounts can be activated
+ok 40 - deleted accounts can be activated
+  ---
+  duration_ms: 0.320403
+  type: 'test'
+  ...
+# Subtest: alumni validates NISN and chronological dates
+ok 41 - alumni validates NISN and chronological dates
+  ---
+  duration_ms: 1.318038
+  type: 'test'
+  ...
+# Subtest: edit prefill normalizes dates and does not prefill files
+ok 42 - edit prefill normalizes dates and does not prefill files
+  ---
+  duration_ms: 0.167142
+  type: 'test'
+  ...
+# Subtest: file validation checks required, MIME and size
+ok 43 - file validation checks required, MIME and size
+  ---
+  duration_ms: 14.263523
+  type: 'test'
+  ...
+# Subtest: Excel import explicitly blocked by backend schema mismatch
+ok 44 - Excel import explicitly blocked by backend schema mismatch
+  ---
+  duration_ms: 0.119
+  type: 'test'
+  ...
+# Subtest: event form does not invent unsupported date fields
+ok 45 - event form does not invent unsupported date fields
+  ---
+  duration_ms: 0.162255
+  type: 'test'
+  ...
+# Subtest: mutation request body is allowlisted and multipart uses correct file field
+ok 46 - mutation request body is allowlisted and multipart uses correct file field
+  ---
+  duration_ms: 20.171526
+  type: 'test'
+  ...
+# Subtest: company mutation endpoints match role contract
+ok 47 - company mutation endpoints match role contract
+  ---
+  duration_ms: 1.354163
+  type: 'test'
+  ...
+# Subtest: company read endpoints match role contract
+ok 48 - company read endpoints match role contract
+  ---
+  duration_ms: 0.135224
+  type: 'test'
+  ...
+# Subtest: job salary zero prefill, required fields and valid form
+ok 49 - job salary zero prefill, required fields and valid form
+  ---
+  duration_ms: 1.224807
+  type: 'test'
+  ...
+# Subtest: job rejects invalid category, placement and salary
+ok 50 - job rejects invalid category, placement and salary
+  ---
+  duration_ms: 0.220963
+  type: 'test'
+  ...
+# Subtest: job end date must be strictly after start date
+ok 51 - job end date must be strictly after start date
+  ---
+  duration_ms: 0.234694
+  type: 'test'
+  ...
+# Subtest: selection transitions match backend including direct acceptance and final states
+ok 52 - selection transitions match backend including direct acceptance and final states
+  ---
+  duration_ms: 0.189987
+  type: 'test'
+  ...
+# Subtest: company profile uses company ID for mutation
+ok 53 - company profile uses company ID for mutation
+  ---
+  duration_ms: 0.19267
+  type: 'test'
+  ...
+# Subtest: question length validation
+ok 54 - question length validation
+  ---
+  duration_ms: 0.114092
+  type: 'test'
+  ...
+# Subtest: mutation payloads use numeric salary, boolean visibility, array question creation and plain status
+ok 55 - mutation payloads use numeric salary, boolean visibility, array question creation and plain status
+  ---
+  duration_ms: 17.408046
+  type: 'test'
+  ...
+# Subtest: company-scoped job listing and applicant detail use correct IDs
+ok 56 - company-scoped job listing and applicant detail use correct IDs
+  ---
+  duration_ms: 1.872464
+  type: 'test'
+  ...
+# Subtest: category options follow pagination
+ok 57 - category options follow pagination
+  ---
+  duration_ms: 0.569068
+  type: 'test'
+  ...
+# Subtest: private document is downloaded with bearer auth; refresh once after 401
+ok 58 - private document is downloaded with bearer auth; refresh once after 401
+  ---
+  duration_ms: 1.288303
+  type: 'test'
+  ...
+# Subtest: public logo proxy accepts only image filenames from public uploads
+ok 59 - public logo proxy accepts only image filenames from public uploads
+  ---
+  duration_ms: 4.181326
+  type: 'test'
+  ...
+# Subtest: invalid calendar dates are rejected
+ok 60 - invalid calendar dates are rejected
+  ---
+  duration_ms: 0.145159
+  type: 'test'
+  ...
+1..60
+# tests 60
+# suites 0
+# pass 60
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 828.670195
