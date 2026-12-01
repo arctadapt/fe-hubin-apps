@@ -1,0 +1,43 @@
+/* Shared screen typography and spacing. CV paper owns its print metrics. */
+:root {
+  --font-sans: Inter, Arial, Helvetica, sans-serif;
+  --text-caption: .75rem;
+  --text-small: .8125rem;
+  --text-body: .875rem;
+  --text-base: 1rem;
+  --text-section: 1.125rem;
+  --text-subheading: 1.25rem;
+  --text-heading: 1.5rem;
+  --text-title: 2rem;
+  --text-display: 2.5rem;
+  --text-page-title: clamp(1.75rem, 3vw, 2.25rem);
+  --text-dashboard-hero: clamp(1.75rem, 3vw, 2.6875rem);
+  --text-metric: clamp(1.5rem, 3vw, 2.25rem);
+  --text-auth-hero: clamp(2.5rem, 6vw, 4.25rem);
+  --text-landing-hero: clamp(2.625rem, 5.5vw, 4.5rem);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-tight: 1.15;
+  --leading-display: 1.1;
+  --leading-heading: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+  --tracking-normal: 0;
+  --tracking-heading: -.025em;
+  --tracking-display: -.04em;
+  --tracking-label: .01em;
+  --tracking-wide: .08em;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+}
