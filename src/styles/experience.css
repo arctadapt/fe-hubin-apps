@@ -91,7 +91,6 @@
     .mobile-menu { display: inline-flex; }
     .main-content { padding: var(--space-4) var(--space-4); }
     .hero-panel { min-height: 0; }
-    .hero-art { opacity: .2; }
     .skeleton-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .icon-button { min-height: 44px; min-width: 44px; }
     .primary, .secondary, .danger-button { min-height: 44px; }
