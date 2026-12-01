@@ -8,7 +8,9 @@ export function setToken(value:string){sessionVersion++;token=value;}
 async function send<T>(path:string, init:RequestInit={}, access?:string|null):Promise<ApiResponse<T>> {
   const headers=new Headers(init.headers); if(init.body && !(init.body instanceof FormData)) headers.set('Content-Type','application/json');
   if(access) headers.set('Authorization',`Bearer ${access}`);
-  const response=await fetch(`/api/hubin${path}`,{...init,headers,credentials:'include',cache:'no-store'});
+  let response: Response;
+  try { response=await fetch(`/api/hubin${path}`,{...init,headers,credentials:'include',cache:'no-store'}); }
+  catch (error) { if(error instanceof Error && error.name==='AbortError') throw error; throw new ApiError(0,'Koneksi ke server tidak tersedia.'); }
   const result=await response.json().catch(()=>null) as ApiResponse<T>|null;
   if(!response.ok || !result) throw new ApiError(response.status,result?.message||'Server tidak dapat dihubungi.',Array.isArray(result?.errors)?result.errors.map(e=>e.msg).filter(Boolean):[]);
   return result;

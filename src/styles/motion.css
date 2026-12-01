@@ -1,0 +1,75 @@
+/* Shared screen motion: page navigation, loading content, and micro-interactions.
+   The route-keyed page-enter wrapper already remounts on navigation.
+   No transforms persist on layout containers, dialogs, or printed CV paper. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .workspace { animation: workspace-appear var(--motion-base) var(--motion-ease); }
+  .workspace > .sidebar .sidebar-brand,
+  .workspace > .sidebar .side-context { animation: workspace-slide var(--motion-enter) var(--motion-ease) backwards; }
+  .workspace > .sidebar .side-context { animation-delay: 80ms; }
+  .workspace .sidebar nav > .nav-link,
+  .workspace .drawer-content nav > .nav-link {
+    animation: workspace-slide var(--motion-base) var(--motion-ease) backwards;
+    animation-delay: calc(min(var(--motion-index, 1), 8) * 35ms);
+  }
+  .workspace > .sidebar .sidebar-bottom { animation: workspace-rise var(--motion-enter) 180ms var(--motion-ease) backwards; }
+  .workspace .topbar > * { animation: workspace-rise var(--motion-base) 100ms var(--motion-ease) backwards; }
+  .workspace .page-enter { animation: workspace-appear var(--motion-base) var(--motion-ease); }
+  .page-enter .page-heading > * { animation: workspace-rise var(--motion-enter) var(--motion-ease) backwards; }
+  .page-enter .page-heading > :nth-child(2) { animation-delay: 90ms; }
+  .page-enter :is(.overview-grid, .lower-grid, .alumni-stack, .career-grid, .cv-builder-grid) > :not(.cv-preview-area),
+  .page-enter > .panel,
+  .page-enter > div > .panel,
+  .page-enter .cv-editor > .cv-editor-panel {
+    animation: workspace-rise var(--motion-enter) var(--motion-ease) backwards;
+    animation-delay: calc(90ms + min(var(--motion-index, 1), 8) * var(--motion-stagger));
+  }
+  .page-enter .lower-grid > * { animation-delay: calc(220ms + min(var(--motion-index, 1), 8) * var(--motion-stagger)); }
+  .page-enter .hero-copy > * { animation: workspace-rise 680ms var(--motion-ease) backwards; animation-delay: calc(140ms + min(var(--motion-index, 1), 8) * var(--motion-stagger)); }
+  .page-enter .hero-art svg { animation: workspace-art 850ms 180ms var(--motion-ease) backwards; }
+  .page-enter .metric-strip > div:not(.skeleton-group),
+  .page-enter .pipeline-legend > div,
+  .page-enter .activity-row,
+  .page-enter .summary-row,
+  .page-enter .recruitment-row,
+  .page-enter .recruitment-facts > div,
+  .page-enter .candidate-item,
+  .page-enter .table-scroll tbody > tr:nth-child(-n+10) {
+    animation: workspace-rise var(--motion-base) var(--motion-ease) backwards;
+    animation-delay: calc(min(var(--motion-index, 1), 8) * 40ms);
+  }
+  .workspace .management-dialog[open] { animation: workspace-dialog var(--motion-base) var(--motion-ease); }
+  .workspace .management-dialog[open]::backdrop,
+  .navigation-drawer[open]::backdrop { animation: workspace-appear var(--motion-base) var(--motion-ease); }
+  .navigation-drawer[open] { animation-duration: var(--motion-base); }
+  .auth-art > div > * { animation: workspace-rise 700ms var(--motion-ease) backwards; animation-delay: calc(180ms + min(var(--motion-index, 1), 8) * var(--motion-stagger)); }
+  .auth-form > form > * { animation-delay: calc(200ms + min(var(--motion-index, 1), 8) * 45ms); }
+  .workspace :is(.nav-link, .primary, .secondary, .icon-button, .text-button, .career-card, .career-icon, .recruitment-tabs button),
+  .auth-form :is(input, .primary, .text-link) {
+    transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease, border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease, transform var(--motion-fast) var(--motion-ease);
+  }
+  .workspace .notice-button b { animation: workspace-dialog var(--motion-base) var(--motion-ease); }
+  @media (hover: hover) {
+    .workspace .nav-link:not(.active):hover { transform: translateX(3px); }
+    .workspace .career-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px #0002; }
+    .workspace :is(.primary, .secondary, .icon-button):not(:disabled):hover,
+    .auth-form .primary:not(:disabled):hover { transform: translateY(-2px); }
+    .workspace .notice-button:hover svg { animation: workspace-bell 420ms ease-in-out; }
+    .workspace .table-scroll tr { transition: background-color var(--motion-fast) ease; }
+  }
+  .workspace :is(.primary, .secondary, .icon-button):not(:disabled):active,
+  .auth-form .primary:not(:disabled):active { transform: translateY(1px) scale(.98); }
+  :where(.workspace, .auth-shell) :nth-child(1) { --motion-index: 1; }
+  :where(.workspace, .auth-shell) :nth-child(2) { --motion-index: 2; }
+  :where(.workspace, .auth-shell) :nth-child(3) { --motion-index: 3; }
+  :where(.workspace, .auth-shell) :nth-child(4) { --motion-index: 4; }
+  :where(.workspace, .auth-shell) :nth-child(5) { --motion-index: 5; }
+  :where(.workspace, .auth-shell) :nth-child(6) { --motion-index: 6; }
+  :where(.workspace, .auth-shell) :nth-child(7) { --motion-index: 7; }
+  :where(.workspace, .auth-shell) :nth-child(8) { --motion-index: 8; }
+  @keyframes workspace-appear { from { opacity: .4; } to { opacity: 1; } }
+  @keyframes workspace-rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: none; } }
+  @keyframes workspace-slide { from { opacity: 0; translate: -14px 0; } to { opacity: 1; translate: none; } }
+  @keyframes workspace-art { from { opacity: 0; transform: translate(20px, 10px) scale(.94); } to { opacity: 1; transform: none; } }
+  @keyframes workspace-dialog { from { opacity: 0; scale: .97; translate: 0 10px; } to { opacity: 1; scale: 1; translate: none; } }
+  @keyframes workspace-bell { 0%,100% { rotate: 0deg; } 25% { rotate: 10deg; } 75% { rotate: -10deg; } }
+}

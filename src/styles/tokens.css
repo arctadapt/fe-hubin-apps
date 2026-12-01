@@ -40,4 +40,9 @@
   --space-9: 2.25rem;
   --space-12: 3rem;
   --space-16: 4rem;
+  --motion-fast: 180ms;
+  --motion-base: 360ms;
+  --motion-enter: 620ms;
+  --motion-stagger: 65ms;
+  --motion-ease: cubic-bezier(.16, 1, .3, 1);
 }
