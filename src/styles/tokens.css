@@ -45,4 +45,17 @@
   --motion-enter: 620ms;
   --motion-stagger: 65ms;
   --motion-ease: cubic-bezier(.16, 1, .3, 1);
+  /* Optical materials: solid fallback, tinted surfaces, reflective controls. */
+  --glass-backdrop: #161819;
+  --glass-fallback: #303334;
+  --glass-tint: rgba(44, 47, 48, .76);
+  --glass-clear: rgba(255, 255, 255, .075);
+  --glass-edge: rgba(255, 255, 255, .18);
+  --glass-edge-bright: rgba(255, 255, 255, .38);
+  --glass-highlight: rgba(255, 255, 255, .19);
+  --glass-depth: 0 14px 36px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .17), inset 0 -1px 0 rgba(0, 0, 0, .18);
+  --glass-control-depth: 0 4px 12px rgba(0, 0, 0, .20), inset 0 1px 0 rgba(255, 255, 255, .23), inset 0 -1px 0 rgba(0, 0, 0, .16);
+  --glass-radius: 26px;
+  --glass-pill: 999px;
+  --glass-blur: 22px;
 }

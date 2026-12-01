@@ -1,0 +1,256 @@
+/* iOS-inspired optical materials for screen UI.
+   Navigation and controls are reflective; content stays comparatively opaque.
+   No DOM overlays, pointer listeners, external textures or print changes. */
+@media screen {
+  :root {
+    --bg: var(--glass-backdrop);
+    --shell: #242728;
+    --surface: #303435;
+    --surface-raised: #3c4142;
+    --border: #ffffff24;
+    --text: #faf8f4;
+    --secondary: #dedcd6;
+    --muted: #c1bfb8;
+    --accent: #f3c68f;
+    --radius: 22px;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse at 7% 6%, #94704e40, transparent 44%),
+      radial-gradient(ellipse at 94% 12%, #4a727b48, transparent 42%),
+      radial-gradient(ellipse at 68% 92%, #68617528, transparent 46%),
+      linear-gradient(135deg, #222728, var(--glass-backdrop) 55%, #242624);
+    background-attachment: fixed;
+  }
+
+  .workspace {
+    background:
+      radial-gradient(ellipse at 22% 0%, #b48b5724, transparent 48%),
+      radial-gradient(ellipse at 96% 28%, #56818b24, transparent 46%),
+      linear-gradient(145deg, #25292bdc, #202425e6);
+    border-color: var(--glass-edge);
+    border-radius: var(--glass-radius);
+    box-shadow: var(--glass-depth);
+  }
+
+  /* The functional layer: floating, translucent navigation with optical rims. */
+  .workspace > .sidebar, .navigation-drawer,
+  .workspace .topbar, .landing > header {
+    background: var(--glass-fallback);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--glass-depth);
+  }
+
+  .workspace > .sidebar {
+    align-self: start;
+    margin: var(--space-3) 0 var(--space-3) var(--space-3);
+    top: 28px;
+    height: calc(100vh - 56px);
+    border-radius: 24px;
+  }
+
+  .workspace .topbar {
+    margin: var(--space-3) var(--space-3) 0;
+    border-radius: 22px;
+    min-height: 64px;
+  }
+
+  .landing > header {
+    border-radius: var(--glass-pill);
+    padding: var(--space-3) var(--space-5);
+  }
+
+  .navigation-drawer {
+    border-radius: 0 var(--glass-radius) var(--glass-radius) 0;
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .workspace > .sidebar, .navigation-drawer,
+    .workspace .topbar, .landing > header {
+      background: linear-gradient(145deg, #ffffff18, #ffffff03 44%, #ffffff08), var(--glass-tint);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+      backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+    }
+  }
+
+  .nav-link {
+    border-radius: 16px;
+  }
+
+  .nav-link.active, .nav-link[aria-current="page"] {
+    background: linear-gradient(150deg, #fff4dc25, #ffffff09 58%, #dfba8720), #ffffff09;
+    border-color: #f3c68f4d;
+    box-shadow: var(--glass-control-depth);
+    color: var(--text);
+  }
+
+  .nav-link:hover:not(.active) {
+    background: linear-gradient(145deg, #ffffff18, #ffffff08);
+    border-color: #ffffff18;
+  }
+
+  .nav-link.active i {
+    box-shadow: 0 0 10px #f3c68f8c;
+  }
+
+  :where(.workspace, .landing, .auth-shell) .brand-mark,
+  :where(.workspace, .landing, .auth-shell) :is(.secondary, .icon-button),
+  .career-icon, .state-icon, .company-mark {
+    background: linear-gradient(150deg, var(--glass-highlight), #ffffff04 58%, #ffffff0d), var(--glass-clear);
+    border-color: var(--glass-edge);
+    border-top-color: var(--glass-edge-bright);
+    box-shadow: var(--glass-control-depth);
+  }
+
+  :where(.workspace, .landing, .auth-shell) :is(.primary, .secondary, .icon-button, .danger-button) {
+    border-radius: var(--glass-pill);
+  }
+
+  :where(.workspace, .landing, .auth-shell) .primary {
+    background: linear-gradient(155deg, #fff4df, #e8d2b4 65%, #d9bc95);
+    color: #27211b;
+    border-color: #fff1dc;
+    box-shadow: 0 5px 16px #0003, inset 0 1px 1px #fff9, inset 0 -2px 3px #a7794433;
+  }
+
+  :where(.workspace, .landing, .auth-shell) .primary:hover:not(:disabled) {
+    background: linear-gradient(155deg, #fffaf1, #f5dfc1 70%, #e4c49a);
+    box-shadow: 0 7px 20px #0004, inset 0 1px 1px #fff, inset 0 -2px 3px #a7794433;
+  }
+
+  .password-field .icon-button {
+    background: transparent;
+    box-shadow: none;
+    border-color: transparent;
+  }
+
+  /* Content layer: softer tinted surfaces, without stacking costly blurs. */
+  .panel, .pipeline, .activity, .insight,
+  .career-card, .landing-features article {
+    background: linear-gradient(150deg, #ffffff0b, #ffffff02 56%), #303536e6;
+    border: 1px solid var(--glass-edge);
+    border-top-color: #ffffff30;
+    box-shadow: 0 10px 25px #0002, inset 0 1px 0 #ffffff0d;
+    backdrop-filter: none;
+  }
+
+  .landing-features article {
+    border-radius: var(--radius);
+    padding: var(--space-5);
+  }
+
+  .hero-panel, .landing-hero, .auth-art {
+    background:
+      radial-gradient(ellipse at 88% 19%, #e2ad6b38, transparent 47%),
+      radial-gradient(ellipse at 14% 100%, #658c942b, transparent 54%),
+      linear-gradient(130deg, #4c4944, #303737 66%, #3c413e);
+    border-radius: var(--glass-radius);
+    box-shadow: var(--glass-depth);
+  }
+
+  .network-art, .metric-strip {
+    background: linear-gradient(145deg, #ffffff14, #ffffff04 64%), #24282775;
+    border: 1px solid var(--glass-edge);
+    border-top-color: var(--glass-edge-bright);
+    border-radius: 18px;
+    box-shadow: var(--glass-control-depth);
+  }
+
+  .metric-strip {
+    backdrop-filter: none;
+  }
+
+  .search, .auth-form input,
+  .management-field :is(input, select, textarea),
+  .management-filters select, .career-filters select,
+  .cv-field :is(input, textarea) {
+    background: #191d1ed9;
+    border-color: #ffffff29;
+    border-radius: 14px;
+    box-shadow: inset 0 1px 4px #0003;
+  }
+
+  .search input, .password-field .icon-button {
+    box-shadow: none;
+  }
+
+  .search input {
+    background: transparent;
+    border: 0;
+  }
+
+  .auth-form input[aria-invalid="true"] {
+    border-color: #ffb3aa;
+  }
+
+  .auth-form input:focus, .management-field :is(input, select, textarea):focus,
+  .cv-field :is(input, textarea):focus, .search:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px #f3c68f22, inset 0 1px 4px #0003;
+  }
+
+  .management-dialog {
+    background: #333839f5;
+    border-color: var(--glass-edge-bright);
+    border-radius: var(--glass-radius);
+    box-shadow: 0 24px 80px #0007, inset 0 1px 0 #ffffff26;
+  }
+
+  .management-dialog::backdrop, .navigation-drawer::backdrop {
+    background: #121719b5;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .dialog-head {
+    background: #353b3b;
+    border-bottom-color: var(--glass-edge);
+  }
+
+  .table-scroll thead {
+    background: #ffffff0a;
+  }
+
+  .table-scroll tbody tr:hover {
+    background: #ffffff08;
+  }
+
+  .recruitment-tabs button.selected {
+    color: var(--accent);
+  }
+
+  .notice-button b {
+    box-shadow: 0 2px 8px #0005;
+  }
+
+  @media (hover: hover) {
+    :where(.workspace, .landing, .auth-shell) :is(.secondary, .icon-button):not(:disabled):hover {
+      background: linear-gradient(145deg, #ffffff30, #ffffff08 62%, #ffffff14), var(--glass-clear);
+      border-color: var(--glass-edge-bright);
+      box-shadow: 0 6px 16px #0003, inset 0 1px 1px #ffffff4d;
+    }
+  }
+
+  @media (max-width: 740px) {
+    body { background-attachment: scroll; }
+    .workspace { border: 0; border-radius: 0; box-shadow: none; }
+    .workspace .topbar { min-height: 60px; margin: var(--space-2) var(--space-2) 0; border-radius: 20px; }
+    .landing > header { padding: var(--space-2) var(--space-3); }
+    .hero-panel, .landing-hero, .auth-art { border-radius: 22px; }
+    .management-dialog { border-radius: 20px; }
+    .landing-features article { padding: var(--space-4); }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .workspace > .sidebar, .navigation-drawer, .workspace .topbar, .landing > header {
+      background: var(--glass-fallback);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .panel, .pipeline, .activity, .insight, .career-card, .landing-features article {
+      background: #303536;
+      border-color: #ffffff50;
+    }
+  }
+}
