@@ -116,3 +116,75 @@
   }
 }
 @media print { .skip-link, .navigation-drawer { display: none !important; } .page-enter { display: block !important; margin: 0 !important; padding: 0 !important; animation: none !important; transform: none !important; } }
+
+/* First-paint entrance: CSS runs even before React hydration. */
+@media screen {
+  .landing-intro .landing-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .landing-intro .landing-hero::before {
+    content: '';
+    position: absolute;
+    inset: -30%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 74% 36%, #d7a86b29, transparent 42%);
+  }
+  .landing-intro .intro-line { display: block; overflow: hidden; padding-bottom: .09em; margin-bottom: -.09em; }
+  .landing-intro .intro-line > span { display: block; }
+  .landing-intro .landing-copy { min-width: 0; animation: none; }
+  .landing-intro .landing-actions .primary svg { transition: transform .28s var(--ease); }
+  @media (hover: hover) {
+    .landing-intro .landing-actions .primary:hover svg { transform: translate(3px, -3px); }
+    .landing-intro .landing-features article { transition: transform .25s var(--ease), border-color .25s var(--ease); }
+    .landing-intro .landing-features article:hover { transform: translateY(-4px); border-color: var(--accent); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .landing-intro > header { animation: hubin-intro-header .72s var(--ease) both; }
+    .landing-intro .landing-hero { animation: hubin-intro-panel .92s .06s var(--ease) both; }
+    .landing-intro .landing-hero::before { animation: hubin-intro-glow 1.7s .1s var(--ease) both; }
+    .landing-intro .landing-copy > .eyebrow { animation: hubin-intro-rise .72s .22s var(--ease) both; }
+    .landing-intro .intro-line > span { animation: hubin-intro-line .92s .32s cubic-bezier(.16,1,.3,1) both; }
+    .landing-intro .intro-line:nth-child(2) > span { animation-delay: .46s; }
+    .landing-intro .intro-description { animation: hubin-intro-rise .8s .6s var(--ease) both; }
+    .landing-intro .landing-actions > a { animation: hubin-intro-rise .76s .73s var(--ease) both; }
+    .landing-intro .landing-actions > a:nth-child(2) { animation-delay: .83s; }
+    .landing-intro .network-art { animation: hubin-intro-art .98s .35s var(--ease) both; }
+    .landing-intro .network-art > span { animation: hubin-intro-rise .72s .95s var(--ease) both; }
+    .landing-intro .intro-orbit { transform-origin: 210px 160px; animation: hubin-intro-orbit 1.05s .53s var(--ease) both; }
+    .landing-intro .intro-orbit-inner { animation-delay: .65s; }
+    .landing-intro .intro-hub { transform-origin: 210px 160px; animation: hubin-intro-orbit .8s .62s var(--ease) both; }
+    .landing-intro .intro-connections { animation: hubin-intro-connection 1.15s .67s var(--ease) both; }
+    .landing-intro .intro-nodes, .landing-intro .intro-node-icons, .landing-intro .intro-node-labels { animation: hubin-intro-rise .85s .83s var(--ease) both; }
+    .landing-intro .landing-features article { animation: hubin-intro-rise .8s .88s var(--ease) both; }
+    .landing-intro .landing-features article:nth-child(2) { animation-delay: 1s; }
+    .landing-intro .landing-features article:nth-child(3) { animation-delay: 1.12s; }
+    .auth-shell > .auth-art { animation: hubin-intro-panel .8s var(--ease) both; }
+    .auth-shell > .auth-form { animation: hubin-intro-rise .8s .18s var(--ease) both; }
+    .auth-form > form > * { animation: hubin-intro-rise .65s .25s var(--ease) both; }
+    .auth-form > form > :nth-child(2) { animation-delay: .33s; }
+    .auth-form > form > :nth-child(3) { animation-delay: .41s; }
+    .auth-form > form > :nth-child(4) { animation-delay: .49s; }
+  }
+  @keyframes hubin-intro-header { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+  @keyframes hubin-intro-panel { from { opacity: 0; transform: translateY(24px) scale(.985); } to { opacity: 1; transform: none; } }
+  @keyframes hubin-intro-line { from { opacity: 0; transform: translateY(105%); } to { opacity: 1; transform: none; } }
+  @keyframes hubin-intro-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes hubin-intro-art { from { opacity: 0; transform: translateX(24px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes hubin-intro-orbit { from { opacity: 0; transform: scale(.65); } to { opacity: 1; transform: none; } }
+  @keyframes hubin-intro-connection { from { opacity: 0; stroke-dashoffset: 80; } to { opacity: 1; stroke-dashoffset: 0; } }
+  @keyframes hubin-intro-glow { from { opacity: 0; transform: translateX(-9%) scale(.85); } to { opacity: 1; transform: none; } }
+  @media (max-width: 740px) {
+    .landing-intro .intro-line { overflow: visible; padding-bottom: 0; margin-bottom: 0; }
+    .landing-intro .network-art .network-illustration { width: min(100%, 430px); height: auto; }
+    @media (prefers-reduced-motion: no-preference) {
+      .landing-intro .intro-line > span { animation-name: hubin-intro-rise; }
+      .landing-intro .network-art { animation-name: hubin-intro-rise; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .landing-intro *, .landing-intro *::before { animation: none !important; transition: none !important; }
+  }
+}
