@@ -13,3 +13,7 @@ Design approach adapted from [Unslop by Damir Sokolovsky](https://github.com/hey
 ## Batch 6 refinements
 
 Screen-only visual tokens, restrained glass highlights, transparent panels and a richer landing-page network illustration. Route entrances, dialog/drawer transitions and status bars use short CSS animations instead of layering additional motion libraries. Reduced-motion preferences disable these animations. Skeleton shapes are decorative, with screen-reader loading announcements, and never represent invented metrics. Mobile navigation uses a native modal; desktop labels remain visible. The CV print template is preserved.
+
+## Landing public redesign
+
+The landing uses the existing graphite and amber palette with a locally hosted Outfit variable font, centered editorial hero, and a generated editorial career-center photograph (illustrative, not actual Hubin users). Feature previews describe existing capabilities without fabricated records or counts. Audience switching keeps the original login and alumni registration routes. GSAP provides a scoped intro, one-time scroll reveals, desktop image parallax and a scrubbed closing statement; reduced motion disables these effects, and navigation reverts the GSAP context. All new CSS is scoped to the public home.
